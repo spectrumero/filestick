@@ -55,6 +55,20 @@ int SYS_rename(const char *oldpath, const char *newpath)
    return fatfs_to_errno(res);
 }
 
+int SYS_fsinfo(const char *pathname, struct fs_info *info)
+{
+   FATFS *fs;
+   DWORD nfree;
+
+   FRESULT res = f_getfree(pathname, &nfree, &fs);
+   if(res == FR_OK) {
+      info->cluster_bytes = (uint32_t)fs->csize * FF_MAX_SS;
+      info->total_clusters = fs->n_fatent - 2;
+      info->free_clusters = nfree;
+   }
+   return fatfs_to_errno(res);
+}
+
 int SYS_chdir(const char *pathname)
 {
    FRESULT res = f_chdir(pathname);

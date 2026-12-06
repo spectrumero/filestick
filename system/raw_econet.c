@@ -48,12 +48,15 @@ extern volatile uint32_t econet_monitor_frames;
 extern volatile uint32_t econet_rx_flag;
 extern volatile uint8_t econet_port_list[256];
 
+// tx_flags read bits (econet_tx_buffered.v)
+#define TX_BUSY         2     // transmission requested or in progress
+
 // Hardware registers
 static volatile uint32_t *econet_state    = (uint32_t *)0x80011c;  // reg_status
 static volatile uint8_t  *econet_mon      = (uint8_t  *)0x80011d;
 static volatile uint32_t *tx_start_offset = (uint32_t *)0x800200;
 static volatile uint32_t *tx_end_offset   = (uint32_t *)0x800204;
-static volatile uint32_t *tx_flags        = (uint32_t *)0x800208;
+static volatile uint32_t *tx_flags        = (uint32_t *)0x800208;  // write: turnaround, read: status
 static volatile uint32_t *timer_a_val     = (uint32_t *)0x800304;
 static volatile uint32_t *timer_a_stat    = (uint32_t *)0x800308;
 static volatile uint32_t *econet_clkterm  = (uint32_t *)0x800320;
@@ -219,19 +222,31 @@ ssize_t econet_write(int fd, const void *ptr, size_t count) {
    econet_tx_status = 0;
    econet_timeout_state = 0;
 
-   // This is not a turnaround (reply)
-   *tx_flags = 0;
-
    // Validate that there is a valid destination
    struct econet_addr *dest = &fd_tx_destmap[fd];
    if(dest->station == 0) return -EDESTADDRREQ;
 
    // wait until idle:
    // check receiving and frame_valid flags (the latter is reset only once the ISR
-   // has acknowledged a frame), and that handshake state is idle
+   // has acknowledged a frame), that handshake state is idle, and that the
+   // transmitter has finished. The ISR's last ack of a handshake can still be
+   // going out when the handshake state is idle; setting the transmit offsets
+   // then would lengthen that ack frame (the hardware reads the end offset as
+   // it goes) and the new transmission request would be lost.
+   // The check is made with interrupts off, so the ISR can't start handling
+   // a frame between the check and setting up the transmission.
    *led = 0;
-   while(*econet_state & 3 || econet_handshake_state > STATE_WAITSCOUT);
-   DISABLE_INTERRUPTS
+   for(;;) {
+      DISABLE_INTERRUPTS
+      if(!(*econet_state & 3) && econet_handshake_state <= STATE_WAITSCOUT &&
+         !(*tx_flags & TX_BUSY))
+         break;
+      ENABLE_INTERRUPTS
+   }
+
+   // This is not a turnaround (reply). Set now the transmitter is idle: the
+   // ISR sets turnaround for the acks it sends.
+   *tx_flags = 0;
 
    // Create the address word
    uint32_t addr = dest->station | dest->net << 8 | econet_address << 16;

@@ -31,7 +31,7 @@ syscall_table:
 .byte 11          # 40 SYS_mount
 .byte 0           # 41
 .byte 0           # 42
-.byte 0           # 43
+.byte 29          # 43 SYS_fsinfo (nonstd)
 .byte 0           # 44
 .byte 0           # 45
 .byte 0           # 46
@@ -136,4 +136,5 @@ syscall_address:
 .word SYS_chdir   # 26
 .word SYS_poll    # 27
 .word SYS_rename  # 28
+.word SYS_fsinfo  # 29
 

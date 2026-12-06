@@ -28,6 +28,7 @@
 #include <sys/dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/fsinfo.h>
 
 typedef struct {
    bool  open;
@@ -50,6 +51,7 @@ int SYS_unlink(const char *pathname);
 int SYS_rename(const char *oldpath, const char *newpath);
 int SYS_mkdir(const char *pathname, mode_t mode);
 int SYS_stat(const char *pathname, struct stat *statbuf);
+int SYS_fsinfo(const char *pathname, struct fs_info *info);
 
 // File i/o on open files
 void init_fileio(void);
