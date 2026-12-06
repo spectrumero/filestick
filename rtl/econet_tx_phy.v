@@ -42,7 +42,11 @@ always @(negedge econet_clk, posedge reset) begin
       txbuf <= tx_byte;
 end
 
-wire request_byte = (bitcount == 7 && state != STATE_END_SYNC);
+// The next byte is needed as the last bit of this one goes out. No bit goes
+// out while a stuffed zero is inserted (bitcount doesn't advance), so don't
+// request then: a request held for two clocks would skip a byte.
+wire stuffing     = (state == STATE_TRANSMIT && onecount == 5);
+wire request_byte = (bitcount == 7 && state != STATE_END_SYNC && !stuffing);
 wire output_bit   = (txbuf >> bitcount) & 1;
 
 always @(negedge econet_clk, posedge reset) begin
@@ -61,6 +65,7 @@ always @(negedge econet_clk, posedge reset) begin
          end
 
          STATE_START_SYNC: begin
+            onecount <= 0;          // the flag's 1s don't count for stuffing
             if(bitcount == 0)       data_out <= 0;
             else if(bitcount < 7)   data_out <= 1;
             else begin
@@ -87,13 +92,21 @@ always @(negedge econet_clk, posedge reset) begin
          end
 
          STATE_END_SYNC: begin
-            if(bitcount == 0)       data_out <= 0;
-            else if(bitcount < 7)   data_out <= 1;
-            else begin
+            if(onecount == 5) begin
+               // the frame's last bits were five 1s: insert a zero before
+               // the closing flag
+               onecount <= 0;
                data_out <= 0;
-               state <= STATE_IDLE;
             end
-            bitcount <= bitcount + 1;
+            else begin
+               if(bitcount == 0)       data_out <= 0;
+               else if(bitcount < 7)   data_out <= 1;
+               else begin
+                  data_out <= 0;
+                  state <= STATE_IDLE;
+               end
+               bitcount <= bitcount + 1;
+            end
          end
             
       endcase

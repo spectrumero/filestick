@@ -52,7 +52,13 @@ always @(posedge econet_clk, posedge reset) begin
    end
 
    else begin
-      case (phy_state) 
+      // data_strobe is a one clock pulse per byte. It must be cleared here
+      // and not only when a data bit is shifted in: otherwise a byte ending
+      // in five 1s, which is followed by a stuffed zero, is strobed twice
+      // (the duplicate byte corrupts the frame and its FCS check fails).
+      data_strobe <= 0;
+
+      case (phy_state)
 
          STATE_PHY_IDLE: begin
             one_counter <= 0;
