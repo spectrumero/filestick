@@ -1,3 +1,6 @@
 [submodule "aund"]
 	path = aund
 	url = git@github.com:spectrumero/aund.git
+[submodule "kilo"]
+	path = kilo
+	url = git@github.com:spectrumero/kilo.git
