@@ -11,7 +11,8 @@ blockrams, which makes it ideal for a small system project.
 The prototype board is based on the UPduino 3.1 board.
 See: https://tinyvision.ai/products/upduino-v3-1 . This was "stick shaped"
 hence the name, but the eventual PCB no longer is so this is a bit
-of a misnomer. It is my intention to make a 3D printed mini Acorn filestore
+of a misnomer (perhaps Femto Filestore may have been a better name). 
+It is my intention to make a 3D printed mini Acorn filestore
 case for the project.
 
 The version 1 board contains the econet front end, the up5k FPGA,
@@ -19,6 +20,8 @@ an SD card slot, flash memory and a USB interface, implemented with
 an FTDI USB UART.
 
 ![V1 board](https://raw.githubusercontent.com/spectrumero/filestick/refs/heads/main/filestick-scaled.jpg "V1 board")
+
+(One notable error on this first release is the SD card slot is on backwards, oops)
 
 The system consists of a RISC-V core (modified FemtoRV core supporting
 some extra CSRs, the ecall instruction to handle system calls, ebreak
@@ -146,13 +149,13 @@ iceprog -d i:0x0403:0x6014 -X -o 0x020000 build/system/filestick-system.bin
 To install init with the FTDI programmer:
 
 ```
-iceprog -d i:0x0403:0x6014 -o 0x030000 build/init/init.elf
+iceprog -d i:0x0403:0x6014 -X -o 0x030000 build/init/init.elf
 ```
 
 To install the in-built filesystem:
 
 ```
-iceprog -d i:0x0403:0x6014 -o 0x040000 256kfs.img
+iceprog -d i:0x0403:0x6014 -X -o 0x040000 256kfs.img
 ```
 
 (256kfs.img is a blank 256k fat12 filesystem, used for storing system settings
