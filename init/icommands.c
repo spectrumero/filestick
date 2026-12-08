@@ -35,6 +35,7 @@
 #include <sys/console.h>
 #include <sys/dirent.h>
 #include <sys/stat.h>
+#include <sys/mount.h>
 #include <syscall.h>
 #include <errno.h>
 
@@ -197,6 +198,34 @@ void i_rm(int argc, char **argv)
    if(rc < 0) {
       perror("unlink");
    }
+}
+
+// --------------------------------------------------------
+// Filesystems
+void i_mount(int argc, char **argv)
+{
+    if(argc != 2) {
+        printf("usage: mount [flash|sd]\n");
+        return;
+    }
+
+    int rc = mount(argv[1], "", "fatfs", 0, NULL);
+    if(rc < 0) {
+        perror("mount");
+    }
+}
+
+void i_umount(int argc, char **argv)
+{
+    if(argc != 2) {
+        printf("usage: umount [flash|sd]\n");
+        return;
+    }
+
+    int rc = umount(argv[1]);
+    if(rc < 0) {
+        perror("umount");
+    }
 }
 
 

@@ -53,6 +53,12 @@ main(int argc, char **argv)
             printf("errno = %d\n", e);
          }
 
+         printf("Attempting to mount SD card filesystem\n");
+         rc = mount("sd", "", "fatfs", 0, NULL);
+         if(rc < 0) {
+             perror("mount");
+         }
+
          if(run_script("boot.rc") == -1) {
             printf("No boot.rc file\n");
          }
