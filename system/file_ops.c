@@ -72,6 +72,10 @@ int SYS_fsinfo(const char *pathname, struct fs_info *info)
 int SYS_chdir(const char *pathname)
 {
    FRESULT res = f_chdir(pathname);
+
+   if(res == FR_OK && strlen(pathname) > 1 && pathname[1] == ':') {
+       f_chdrive(pathname);
+   }
    return fatfs_to_errno(res);
 }
 

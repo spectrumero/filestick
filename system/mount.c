@@ -44,11 +44,11 @@ int SYS_mount(const char *src, const char *target, const char *fstype,
    TCHAR *drv = NULL;
    if(!strcmp(src, "sd")) {
       fs = &sdfs;
-      drv = "1";
+      drv = "1:";
    }
    else if(!strcmp(src, "flash")) {
       fs = &flashfs;
-      drv = "0";
+      drv = "0:";
    }
 
    // It's quite likely we'll only ever support fatfs but never say never.
@@ -66,10 +66,21 @@ int SYS_mount(const char *src, const char *target, const char *fstype,
 // Implements the umount syscall
 int SYS_umount(const char *target)
 {
-   FRESULT res = f_unmount(target);
+   TCHAR *drv = NULL;
+   if(!strcmp(target, "sd")) {
+       drv = "1:";
+   }
+   else if(!strcmp(target, "flash")) {
+       drv = "0:";
+   }
+
+   if(drv == NULL)
+       return -EINVAL;
+
+   FRESULT res = f_unmount(drv);
 
    // close the flash if drive 0
-   if(!strcmp(target, "0"))
+   if(!strcmp(drv, "0:") && res == FR_OK)
       intflash_release();
 
    return fatfs_to_errno(res);
@@ -112,7 +123,7 @@ bool sd_insert_mount()
   // if(*sd_slot & 2 == false) {
 #endif
       printk("SD card present\n");
-      FRESULT res = f_mount(&sdfs, "1", 1);
+      FRESULT res = f_mount(&sdfs, "1:", 1);
 
       if(res == FR_OK) {
          printk("Mounted SD card\n");
