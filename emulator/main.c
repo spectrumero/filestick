@@ -80,6 +80,9 @@ static void usage(const char *prog)
       "  -b, --boot FILE        boot ROM loaded into block RAM (.bin, or .hex in\n"
       "                         $readmemh format)\n"
       "  -f, --flash FILE       SPI flash image (created/padded to 1MB with 0xFF)\n"
+      "      --flash-miso-low   MISO reads 0x00, not 0xFF, when the flash isn't\n"
+      "                         driving it (as on the real board, which has no\n"
+      "                         pull-up)\n"
       "  -s, --sd FILE          SD card image (no card inserted if not given)\n"
       "  -l, --load OFFS:FILE   write FILE into the flash image at OFFS before\n"
       "                         starting (can be repeated), e.g.\n"
@@ -113,6 +116,7 @@ int main(int argc, char **argv)
    static const struct option opts[] = {
       { "boot",      required_argument, NULL, 'b' },
       { "flash",     required_argument, NULL, 'f' },
+      { "flash-miso-low", no_argument,  NULL, 'M' },
       { "sd",        required_argument, NULL, 's' },
       { "load",      required_argument, NULL, 'l' },
       { "uart-link", required_argument, NULL, 'u' },
@@ -145,6 +149,7 @@ int main(int argc, char **argv)
       switch(c) {
          case 'b': boot_path = optarg; break;
          case 'f': flash_path = optarg; break;
+         case 'M': flash_miso_idle = 0x00; break;
          case 's': sd_path = optarg; break;
          case 'l': loads[nloads++] = optarg; break;
          case 'u': uart_link = optarg; break;

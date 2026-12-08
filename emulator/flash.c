@@ -45,6 +45,11 @@
 #define SR_BUSY            0x01
 #define SR_WEL             0x02
 
+// Level read on MISO when the flash isn't driving it (command, address and
+// dummy bytes, program data, commands ignored while busy, chip deselected).
+// The real board has no pull-up on MISO, where it can read as 0x00.
+uint8_t flash_miso_idle = 0xFF;
+
 static uint8_t  *mem;
 static uint32_t size;
 static int      fd = -1;
@@ -218,7 +223,7 @@ void flash_select(bool selected)
 
 uint8_t flash_xfer(uint8_t out)
 {
-   if(!mem || !fl.selected) return 0xFF;
+   if(!mem || !fl.selected) return flash_miso_idle;
 
    unsigned n = fl.count++;
    if(n == 0) {
@@ -228,7 +233,7 @@ uint8_t flash_xfer(uint8_t out)
       if(fl.power_down && out != 0xAB) fl.cmd = 0;
       // only status reads work while an operation is in progress
       if(busy() && out != 0x05 && out != 0x35) fl.cmd = 0;
-      return 0xFF;
+      return flash_miso_idle;
    }
 
    switch(fl.cmd) {
@@ -236,10 +241,10 @@ uint8_t flash_xfer(uint8_t out)
       case 0x0B:     // fast read (one dummy byte)
          if(n <= 3) {
             fl.addr = (fl.addr << 8) | out;
-            return 0xFF;
+            return flash_miso_idle;
          }
          if(fl.cmd == 0x0B && n == 4)
-            return 0xFF;
+            return flash_miso_idle;
          return mem[fl.addr++ & (size - 1)];
 
       case 0x9F: {
@@ -250,13 +255,13 @@ uint8_t flash_xfer(uint8_t out)
       case 0x90:
          if(n <= 3) {
             fl.addr = (fl.addr << 8) | out;
-            return 0xFF;
+            return flash_miso_idle;
          }
          return ((n - 4) ^ fl.addr) & 1 ? DEVICE_ID : JEDEC_MFR;
 
       case 0xAB:
          fl.power_down = false;
-         return n <= 3 ? 0xFF : DEVICE_ID;
+         return n <= 3 ? flash_miso_idle : DEVICE_ID;
 
       case 0x05:
          return (busy() ? SR_BUSY : 0) | (fl.wel ? SR_WEL : 0);
@@ -266,26 +271,26 @@ uint8_t flash_xfer(uint8_t out)
       case 0x02:     // page program: data wraps within the page
          if(n <= 3) {
             fl.addr = (fl.addr << 8) | out;
-            return 0xFF;
+            return flash_miso_idle;
          }
          {
             unsigned i = (fl.addr + n - 4) & (PAGE_SIZE - 1);
             fl.page[i] = fl.page_used[i] ? (fl.page[i] & out) : out;
             fl.page_used[i] = true;
          }
-         return 0xFF;
+         return flash_miso_idle;
 
       case 0x20:
       case 0x52:
       case 0xD8:
          if(n <= 3) fl.addr = (fl.addr << 8) | out;
-         return 0xFF;
+         return flash_miso_idle;
 
       case 0x66:
-         return 0xFF;
+         return flash_miso_idle;
       case 0x99:
          fl.wel = false;
-         return 0xFF;
+         return flash_miso_idle;
    }
-   return 0xFF;
+   return flash_miso_idle;
 }

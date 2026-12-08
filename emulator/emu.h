@@ -135,6 +135,7 @@ int flash_load(uint32_t offset, const char *path);
 void flash_close(void);
 void flash_select(bool selected);
 uint8_t flash_xfer(uint8_t out);
+extern uint8_t flash_miso_idle;     // MISO level when the flash isn't driving it
 
 // sdcard.c - SD card in SPI mode, plus the card detect switch
 int sd_open(const char *path);

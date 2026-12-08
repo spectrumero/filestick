@@ -32,6 +32,7 @@ emulator's own terminal instead (ctrl-] quits).
 | `-b FILE` | Boot ROM loaded into block RAM at 0x20000. A raw binary, or a `$readmemh` hex file (e.g. `rtl/filestick-boot.hex`) if the name ends in `.hex`. |
 | `-f FILE` | SPI flash image. Created if it doesn't exist, and padded to 1MB with 0xFF if shorter. Writes by the emulated system go to this file. |
 | `-l OFFS:FILE` | Write FILE into the flash image at OFFS before starting, as a flash programmer would. Can be repeated. This modifies the image file. |
+| `--flash-miso-low` | MISO reads 0x00 instead of 0xFF whenever the flash isn't driving it: during command, address and dummy bytes, page program and erase commands, commands the flash ignores because it is busy, and while it is deselected. The real board has no pull-up on the flash MISO, and there it reads low. Code that reads the wrong SPI byte lane, and gets a byte from an earlier transfer, can work with 0xFF and fail with 0x00. A status poll that does this exits before the flash is ready, as `flash_byte` once did. |
 | `-s FILE` | SD card image. Without it, no card is inserted. |
 | `-u PATH` | Create a symlink to the UART's pty at PATH. |
 | `--stdio` | Use stdin/stdout as the UART. |
