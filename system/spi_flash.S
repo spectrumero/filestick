@@ -61,12 +61,17 @@ flash_reset:
    ret
 
 # Writes and reads from flash. Data in in a0, out in a0.
+# In little endian mode the byte just shifted in is in the top byte lane
+# of the data register (DAT+3); DAT+0 holds the byte from three transfers
+# ago. Endianness is set here too, as flash_memcpy can leave it big endian,
+# which would shift out the top (zero) byte of a0 instead of the low byte.
 .globl flash_byte
 flash_byte:
    li    t0, DEV_BASE
    sb    zero, OFFS_SPI_REG_BITCOUNT(t0)    # set SPI to write 1 byte
+   sb    zero, OFFS_SPI_REG_ENDIAN(t0)      # little endian: low byte of a0 goes out
    sb    a0, OFFS_SPI_DAT(t0)               # write to SPI
-   lb    a0, OFFS_SPI_DAT(t0)               # read back value shifted in
+   lbu   a0, OFFS_SPI_DAT+3(t0)             # read back value shifted in
    ret
 
 .globl flash_word
