@@ -200,6 +200,19 @@ void i_rm(int argc, char **argv)
    }
 }
 
+void i_mv(int argc, char **argv)
+{
+    if(argc != 3) {
+        printf("usage: mv <oldname> <newname>\n");
+        return;
+    }
+
+    int rc = rename(argv[1], argv[2]);
+    if(rc < 0) {
+        perror("mv");
+    }
+}
+
 // --------------------------------------------------------
 // Filesystems
 void i_mount(int argc, char **argv)

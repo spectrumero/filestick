@@ -11,6 +11,7 @@ void i_configure(int argc, char **argv);
 void i_mkdir(int argc, char **argv);
 void i_chdir(int argc, char **argv);
 void i_rm(int argc, char **argv);
+void i_mv(int argc, char **argv);
 void i_mount(int argc, char **argv);
 void i_umount(int argc, char **argv);
 

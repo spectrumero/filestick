@@ -41,6 +41,7 @@
 // FS ops
 #define SYS_mkdir       1030
 #define SYS_chdir       49
+#define SYS_rename      1034
 
 // Syscall wrappers
 .text
@@ -56,6 +57,10 @@ mkdir:
 .globl chdir
 chdir:
    li    a7, SYS_chdir
+   j     syscall
+.globl __wrap_rename
+__wrap_rename:
+   li    a7, SYS_rename
    j     syscall
 .globl sys_brk
 sys_brk:

@@ -6,7 +6,7 @@
 -isystem =/include/newlib-nano %(nano_cpp)
 
 *filestick_lib:
--lfilestick --wrap=_free_r --wrap=_malloc_r --wrap=_calloc_r --wrap=_realloc_r
+-lfilestick --wrap=_free_r --wrap=_malloc_r --wrap=_calloc_r --wrap=_realloc_r --wrap=rename 
 
 *nano_libc:
 -lc_nano

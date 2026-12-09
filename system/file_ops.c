@@ -52,6 +52,12 @@ int SYS_mkdir(const char *pathname, mode_t mode)
 int SYS_rename(const char *oldpath, const char *newpath)
 {
    FRESULT res = f_rename(oldpath, newpath);
+
+   // FatFS won't overwrite with a rename, make it work more like posix
+   if(res == FR_EXIST) {
+       f_unlink(newpath);
+       res = f_rename(oldpath, newpath);
+   }
    return fatfs_to_errno(res);
 }
 
