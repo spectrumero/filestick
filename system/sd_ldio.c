@@ -95,6 +95,8 @@ DRESULT sd_write(const BYTE *buf, LBA_t sector, UINT count) {
       buf += 512;
       phys++;
    }
+
+   return RES_OK;
 }
 
 // FatFS support
