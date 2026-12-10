@@ -35,10 +35,24 @@
 
 static uint8_t sd_readres1(void); 
 static void sd_readres37(SD_R37 *res); 
+static int sd_init_card(void);
 
 //----------------------------------------------------------
-// Initialize the SD card.
+// Initialize the SD card. Cards must be initialized with a clock between
+// 100 and 400kHz, so the SPI clock is slowed down for the duration and
+// restored to full speed afterwards, whether or not the init succeeded.
 int sd_init() {
+   int rc;
+
+   spi_set_clkdiv(SD_INIT_CLKDIV);
+   rc = sd_init_card();
+   spi_set_clkdiv(0);
+   return rc;
+}
+
+//----------------------------------------------------------
+// Card initialization sequence, run with a slow SPI clock.
+static int sd_init_card(void) {
    uint16_t i;
    uint8_t rx, attempts;
    SDCmd idle=CMD0SEQ;
@@ -155,6 +169,9 @@ uint8_t sd_readsingleblk(uint32_t addr, uint8_t *buf, uint8_t *token) {
       *token = read;
    }
 
+   spi_deassert_ss();
+   spi_byte(0xFF);
+
    return rx;
 }
 
@@ -201,6 +218,10 @@ uint8_t sd_writesingleblk(uint32_t addr, const uint8_t *buf, uint8_t *token) {
          }
       }
    }
+
+
+   spi_deassert_ss();
+   spi_byte(0xFF);
 
    return rx;
 }

@@ -36,6 +36,7 @@ module spi
    parameter ADDR_DATAREG  =  0; // Set/read data reg and run a transfer
    parameter ADDR_IMMDATA  =  1; // Set/read data reg without running a transfer
    parameter ADDR_CTRLREG  =  2; // Set control register
+   parameter ADDR_CLKDIV   =  3; // Set clock divider (port 2 only)
 
    // Control registers
    reg [4:0]   reg_bitcount;     // initial bit count register (0..31)
@@ -51,14 +52,30 @@ module spi
    reg         ss_active;        // slave select active
    reg         ss_req_active;    // allows delayed change to ss_active
 
+   // Clock divider. Only applies to port 2 (slaves 1-3), the flash on
+   // port 1 always runs at the full clock rate.
+   // 0 = SPI clock is clk, N = SPI clock is clk / (2 * N).
+   reg [7:0]   reg_div;          // divider as set by the CPU
+   reg [7:0]   div_active;       // divider latched at the start of a transfer
+   reg [7:0]   prescale;         // counts clk cycles in each half SCK period
+   reg         sck_r;            // SPI clock when divided
+
+   wire divided = div_active != 0;
+   wire tick    = prescale == 0;
+
+   // When a bit is complete: every clk when undivided, at the end
+   // of the high half of SCK when divided.
+   wire advance = !divided | (sck_r & tick);
+
    // set output
    wire rd_datareg = (addr == ADDR_DATAREG) & select & rd;
    wire wr_datareg = (addr == ADDR_DATAREG) & select & (we != 0);
    wire wr_ctrlreg = (addr == ADDR_CTRLREG) & select & (we != 0);
+   wire wr_divreg  = (addr == ADDR_CLKDIV) & select & we[0];
    assign rdata = addr == ADDR_DATAREG ? rdata_endian :
                   addr == ADDR_IMMDATA ? rdata_endian :
                   addr == ADDR_CTRLREG ? { 7'b0, ss_active, 7'b0, reg_big_endian, 6'b0, reg_ss, 3'b0, reg_bitcount } :
-                  32'hBBBBBBBB;
+                  { 24'b0, reg_div };
 
    // slave select output
    assign spi_ss = ss_active ? 
@@ -97,6 +114,11 @@ module spi
          reg_big_endian <= 1;
          reg_write <= 0;
          reg_ss <= 0;
+         reg_div <= 0;
+      end
+
+      else if(wr_divreg) begin
+         reg_div <= wdata[7:0];
       end
 
       else if(wr_ctrlreg) begin
@@ -136,7 +158,7 @@ module spi
 
    // spi output
    assign spi_mosi = shift_out[31];
-   assign spi_clk  = state == STATE_SHIFTING & (clk ^ POLARITY);
+   assign spi_clk  = divided ? sck_r : (state == STATE_SHIFTING & (clk ^ POLARITY));
 
    // trx control
    wire trx_rq = rd_datareg | wr_datareg | wrhold;
@@ -155,6 +177,9 @@ module spi
          wrhold <= 0;
          reg_read  <= 0;
          ss_active <= 0;
+         div_active <= 0;
+         prescale <= 0;
+         sck_r <= 0;
       end
       else begin
          case(state)
@@ -171,6 +196,10 @@ module spi
                   ss_req_active <= 1;
                   if(rd_datareg) rdhold <= 1;
                   wrhold   <= 0;
+
+                  div_active <= reg_ss != 0 ? reg_div : 0;
+                  prescale   <= reg_div - 1;
+                  sck_r      <= 0;
                end
                else if(wr_ctrlreg & we[3]) begin
                   ss_active <= wdata[24];
@@ -178,7 +207,15 @@ module spi
                end
 
             STATE_SHIFTING: begin
-               if(bitcount == 0) begin
+               if(divided) begin
+                  if(tick) begin
+                     prescale <= div_active - 1;
+                     sck_r    <= ~sck_r;
+                  end else
+                     prescale <= prescale - 1;
+               end
+
+               if(advance && bitcount == 0) begin
                   reg_read <= shift_in;
                   state    <= STATE_IDLE;
                   rdhold   <= 0;
@@ -192,8 +229,10 @@ module spi
                      ss_active <= ss_req_active;
 
                end else begin
-                  shift_out <= shift_out << 1;
-                  bitcount <= bitcount - 1;
+                  if(advance) begin
+                     shift_out <= shift_out << 1;
+                     bitcount <= bitcount - 1;
+                  end
                   if(rd_datareg) rdhold <= 1;
 
                   // ss_active can't change, but we can queue a change.
@@ -208,7 +247,7 @@ module spi
    always @(negedge clk, posedge reset) begin
       if(reset)
          shift_in <= 0;
-      else if(state == STATE_SHIFTING)
+      else if(state == STATE_SHIFTING && advance)
          shift_in <= (shift_in << 1) | spi_miso;
    end
 

@@ -17,6 +17,7 @@
 #define OFFS_SPI_REG_SS    0x29
 #define OFFS_SPI_REG_ENDIAN 0x2A
 #define OFFS_SPI_REG_ACTIVE 0x2B
+#define OFFS_SPI_CLKDIV    0x2C    // SPI clock divider (slaves 1-3 only)
 
 // Econet addresses and offsets
 #define ECONET_RXBUF       0x810000

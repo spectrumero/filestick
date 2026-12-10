@@ -34,6 +34,15 @@ spi_deassert_ss:
    sb    zero, OFFS_SPI_REG_ACTIVE(t0)
    ret
 
+// void spi_set_clkdiv(uint8_t div)
+// 0 = full speed (10MHz), otherwise SCK = 10MHz / (2 * div).
+// Only affects slaves 1-3; the flash on slave 0 always runs at full speed.
+.globl spi_set_clkdiv
+spi_set_clkdiv:
+   li    t0, DEV_BASE
+   sb    a0, OFFS_SPI_CLKDIV(t0)
+   ret
+
 // void spi_set_slave(uint8_t slave)
 .globl spi_set_slave
 spi_set_slave:

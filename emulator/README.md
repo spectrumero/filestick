@@ -162,7 +162,7 @@ debug information.
 * **UART**: the 512 byte receive FIFO, status register and transmit busy
   timing at 115200 baud, connected to a Linux pty.
 * **SPI controller**: all registers, byte order and transfer sizes, slave
-  select handling and CPU stalls.
+  select handling, the port 2 clock divider and CPU stalls.
 * **Serial flash** (CS 0): AT25SF081 compatible, read, fast read, IDs,
   status, write enable, page program, 4K/32K/64K/chip erase, power down.
   Erase and program take typical device times (the busy bit stays set).

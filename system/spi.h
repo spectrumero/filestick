@@ -35,6 +35,11 @@ void spi_deassert_ss();
 // Valid values are 0 to 3.
 void spi_set_slave(uint8_t slave);
 
+// Set the SPI clock divider. 0 = full speed (10MHz, the reset default),
+// otherwise the SPI clock is 10MHz / (2 * div). Only applies to slaves 1-3,
+// the flash on slave 0 always runs at full speed.
+void spi_set_clkdiv(uint8_t div);
+
 // Write data to SPI
 void spi_write(const void *src, size_t size, bool deassert_ss_when_done);
 

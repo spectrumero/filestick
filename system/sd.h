@@ -30,6 +30,7 @@
 #include "diskio.h"
 
 #define SD_SLAVE_ID     1     // SPI slave id
+#define SD_INIT_CLKDIV  25    // SPI clock divider during init: 10MHz/(2*25) = 200kHz
 
 typedef struct _sdcmd {
    uint8_t cmd;

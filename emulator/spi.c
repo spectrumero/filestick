@@ -12,11 +12,14 @@
  *               byte 1  bits 9:8  slave select
  *               byte 2  bit 16    big endian
  *               byte 3  bit 24    slave select active
+ *   0x80002C  clock divider (byte 0): 0 = full speed, N = clk / (2 * N).
+ *             Only applies to slaves 1-3; slave 0 (flash) always runs at
+ *             full speed. Latched when a transfer starts.
  *
  * Data is shifted out MSB first from bit 31 of the shift register. In
  * little endian mode, the data is byte swapped on the way in and out so
  * that the low byte goes first. The SPI clock is the 10MHz system clock,
- * one bit per cycle.
+ * one bit per cycle, unless divided down, when each bit takes 2 * N cycles.
  *
  * Transfers are carried out on the byte level at the moment they start;
  * only the timing is tracked cycle by cycle.
@@ -30,6 +33,7 @@ static struct {
    unsigned ss;
    bool     big_endian;
    bool     ss_active;
+   uint8_t  clkdiv;        // clock divider register
    uint32_t reg_write;
    uint32_t reg_read;
    uint32_t shift_in;
@@ -48,6 +52,7 @@ void spi_reset(void)
    spi.ss = 0;
    spi.big_endian = true;
    spi.ss_active = false;
+   spi.clkdiv = 0;
    spi.reg_write = 0;
    spi.reg_read = 0;
    spi.shift_in = 0;
@@ -95,8 +100,10 @@ static void transfer(uint64_t start, uint32_t shift_out)
    spi.shift_in = bits == 32 ? in : (spi.shift_in << bits) | in;
    spi.reg_read = spi.shift_in;
 
-   // IDLE -> SHIFTING for bitcount+1 cycles -> IDLE
-   spi.busy_until = start + spi.bitcount + 2;
+   // IDLE -> SHIFTING for bitcount+1 bits -> IDLE. A bit takes one cycle
+   // at full speed, 2 * div cycles when the clock is divided.
+   unsigned div = spi.ss != 0 ? spi.clkdiv : 0;
+   spi.busy_until = start + (div ? 2 * div * bits : spi.bitcount + 1) + 1;
 }
 
 static uint32_t read_data(void)
@@ -118,7 +125,7 @@ uint32_t spi_read(uint32_t addr)
          return (spi.ss_active << 24) | (spi.big_endian << 16) |
                 (spi.ss << 8) | spi.bitcount;
    }
-   return 0xBBBBBBBB;
+   return spi.clkdiv;
 }
 
 void spi_write(uint32_t addr, uint32_t wdata, unsigned wmask)
@@ -136,7 +143,10 @@ void spi_write(uint32_t addr, uint32_t wdata, unsigned wmask)
       update_select();
       return;
    }
-   if(reg == 3) return;
+   if(reg == 3) {
+      if(wmask & 1) spi.clkdiv = wdata & 0xFF;
+      return;
+   }
 
    uint32_t data = spi.big_endian ? wdata : bswap32(wdata);
    unsigned mask = spi.big_endian ? wmask :
