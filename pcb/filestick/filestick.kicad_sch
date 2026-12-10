@@ -8362,7 +8362,7 @@
 	)
 	(text "MicroSD card"
 		(exclude_from_sim no)
-		(at 472.44 34.29 0)
+		(at 482.346 35.052 0)
 		(effects
 			(font
 				(size 4 4)
@@ -8517,7 +8517,7 @@
 		(uuid "086c8278-f782-480f-a26f-da35903f6c5c")
 	)
 	(junction
-		(at 463.55 71.12)
+		(at 449.58 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0903d13e-3433-411c-ac12-a47d2602a248")
@@ -8739,7 +8739,7 @@
 		(uuid "6925a3be-0466-4091-8444-11c207557c2b")
 	)
 	(junction
-		(at 458.47 55.88)
+		(at 444.5 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6c21b46b-dd08-486a-9d45-43c6090053a4")
@@ -8943,7 +8943,7 @@
 		(uuid "d14f3dc9-7f3c-4d50-b287-44149e54a283")
 	)
 	(junction
-		(at 458.47 71.12)
+		(at 444.5 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d1c2a929-677f-4161-ab29-77dbddaffcd8")
@@ -8997,7 +8997,7 @@
 		(uuid "e2ebf1db-6986-4e5f-92c4-d7ec46bb866f")
 	)
 	(junction
-		(at 463.55 55.88)
+		(at 449.58 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e54d784c-dbd1-4467-802d-c210263d485b")
@@ -9071,14 +9071,6 @@
 	(no_connect
 		(at 439.42 252.73)
 		(uuid "750c163b-6a39-454d-a329-6fe45d2b8552")
-	)
-	(no_connect
-		(at 488.95 66.04)
-		(uuid "9372fde1-e854-4d44-b4da-9ccc89a0cdf2")
-	)
-	(no_connect
-		(at 488.95 48.26)
-		(uuid "a5c4936b-0d3b-4655-bef1-b01aadecc22b")
 	)
 	(no_connect
 		(at 35.56 251.46)
@@ -9286,7 +9278,7 @@
 	)
 	(wire
 		(pts
-			(xy 453.39 59.69) (xy 453.39 55.88)
+			(xy 439.42 59.69) (xy 439.42 55.88)
 		)
 		(stroke
 			(width 0)
@@ -9416,7 +9408,7 @@
 	)
 	(wire
 		(pts
-			(xy 463.55 55.88) (xy 488.95 55.88)
+			(xy 449.58 55.88) (xy 488.95 55.88)
 		)
 		(stroke
 			(width 0)
@@ -9576,7 +9568,7 @@
 	)
 	(wire
 		(pts
-			(xy 488.95 60.96) (xy 471.17 60.96)
+			(xy 488.95 60.96) (xy 457.2 60.96)
 		)
 		(stroke
 			(width 0)
@@ -9756,6 +9748,16 @@
 	)
 	(wire
 		(pts
+			(xy 488.95 66.04) (xy 472.44 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f45de13-7b75-42da-8065-976a71414edd")
+	)
+	(wire
+		(pts
 			(xy 349.25 44.45) (xy 349.25 53.34)
 		)
 		(stroke
@@ -9783,6 +9785,16 @@
 			(type default)
 		)
 		(uuid "2253718b-d84b-497a-bf8d-2cf7cad36d03")
+	)
+	(wire
+		(pts
+			(xy 462.28 48.26) (xy 488.95 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22a689a8-819d-4550-b481-3325d6b024ef")
 	)
 	(wire
 		(pts
@@ -10236,7 +10248,7 @@
 	)
 	(wire
 		(pts
-			(xy 471.17 71.12) (xy 463.55 71.12)
+			(xy 457.2 71.12) (xy 449.58 71.12)
 		)
 		(stroke
 			(width 0)
@@ -10946,6 +10958,16 @@
 	)
 	(wire
 		(pts
+			(xy 462.28 45.72) (xy 462.28 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68a00852-c2b0-4b90-8579-8f397efe2b27")
+	)
+	(wire
+		(pts
 			(xy 251.46 83.82) (xy 250.19 83.82)
 		)
 		(stroke
@@ -11336,7 +11358,7 @@
 	)
 	(wire
 		(pts
-			(xy 458.47 71.12) (xy 463.55 71.12)
+			(xy 444.5 71.12) (xy 449.58 71.12)
 		)
 		(stroke
 			(width 0)
@@ -11526,7 +11548,7 @@
 	)
 	(wire
 		(pts
-			(xy 458.47 55.88) (xy 463.55 55.88)
+			(xy 444.5 55.88) (xy 449.58 55.88)
 		)
 		(stroke
 			(width 0)
@@ -12226,7 +12248,7 @@
 	)
 	(wire
 		(pts
-			(xy 463.55 55.88) (xy 463.55 59.69)
+			(xy 449.58 55.88) (xy 449.58 59.69)
 		)
 		(stroke
 			(width 0)
@@ -12273,6 +12295,16 @@
 			(type default)
 		)
 		(uuid "b01bf60a-171a-4ba1-ab57-d06c9c2153e2")
+	)
+	(wire
+		(pts
+			(xy 472.44 66.04) (xy 472.44 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b047ab76-4671-45a8-8673-c6ce8e5349c0")
 	)
 	(wire
 		(pts
@@ -12526,7 +12558,7 @@
 	)
 	(wire
 		(pts
-			(xy 453.39 67.31) (xy 453.39 71.12)
+			(xy 439.42 67.31) (xy 439.42 71.12)
 		)
 		(stroke
 			(width 0)
@@ -12916,7 +12948,7 @@
 	)
 	(wire
 		(pts
-			(xy 453.39 71.12) (xy 458.47 71.12)
+			(xy 439.42 71.12) (xy 444.5 71.12)
 		)
 		(stroke
 			(width 0)
@@ -12966,7 +12998,7 @@
 	)
 	(wire
 		(pts
-			(xy 463.55 71.12) (xy 463.55 67.31)
+			(xy 449.58 71.12) (xy 449.58 67.31)
 		)
 		(stroke
 			(width 0)
@@ -13126,7 +13158,7 @@
 	)
 	(wire
 		(pts
-			(xy 453.39 55.88) (xy 458.47 55.88)
+			(xy 439.42 55.88) (xy 444.5 55.88)
 		)
 		(stroke
 			(width 0)
@@ -13346,7 +13378,7 @@
 	)
 	(wire
 		(pts
-			(xy 471.17 60.96) (xy 471.17 71.12)
+			(xy 457.2 60.96) (xy 457.2 71.12)
 		)
 		(stroke
 			(width 0)
@@ -15149,7 +15181,7 @@
 			(uuid "52833fb5-e48f-47fb-92e6-0771448a2bb8")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR07")
 					(unit 1)
@@ -15216,7 +15248,7 @@
 			(uuid "23934b3c-4917-4e7c-b856-9281638e672c")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR08")
 					(unit 1)
@@ -15280,7 +15312,7 @@
 			(uuid "49cebc1d-b682-45c3-940e-b0f4194bc7c8")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "J6")
 					(unit 1)
@@ -15290,7 +15322,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 458.47 71.12 0)
+		(at 444.5 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15299,7 +15331,7 @@
 		(fields_autoplaced yes)
 		(uuid "01a8ce2e-ae9f-48bd-8597-72fe0d1646b0")
 		(property "Reference" "#PWR0141"
-			(at 458.47 77.47 0)
+			(at 444.5 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15308,7 +15340,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 458.47 76.2 0)
+			(at 444.5 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15316,7 +15348,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 458.47 71.12 0)
+			(at 444.5 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15325,7 +15357,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 458.47 71.12 0)
+			(at 444.5 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15334,7 +15366,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 458.47 71.12 0)
+			(at 444.5 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15346,7 +15378,7 @@
 			(uuid "351936bc-37e2-478a-8378-170e27853a09")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0141")
 					(unit 1)
@@ -15415,7 +15447,7 @@
 			(uuid "efbbfcec-b65d-4c70-ae39-c3502a3d817c")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C15")
 					(unit 1)
@@ -15480,7 +15512,7 @@
 			(uuid "e9f88657-dc11-4af6-8a32-483744e6204a")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0146")
 					(unit 1)
@@ -15567,7 +15599,7 @@
 			(uuid "ba515de7-8a2c-4f5e-8baf-5bcf07e640d5")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U1")
 					(unit 1)
@@ -15636,7 +15668,7 @@
 			(uuid "83c82192-60d5-4119-b1be-bd546b74e3ea")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C2")
 					(unit 1)
@@ -15701,7 +15733,7 @@
 			(uuid "3e8b5830-a3aa-4884-a2ee-b94b001241ae")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0131")
 					(unit 1)
@@ -15771,7 +15803,7 @@
 			(uuid "b291fce1-89a5-4691-9096-d1f1a89fc07d")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C7")
 					(unit 1)
@@ -15840,7 +15872,7 @@
 			(uuid "7448d1e7-d1b7-4675-aee2-26b2a2349bd2")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C33")
 					(unit 1)
@@ -15909,7 +15941,7 @@
 			(uuid "80640169-e6fe-4fbb-8f6b-5395121f8d27")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C13")
 					(unit 1)
@@ -15979,7 +16011,7 @@
 			(uuid "be95bf84-7460-4871-bc8d-d5cb954a4828")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R8")
 					(unit 1)
@@ -16049,7 +16081,7 @@
 			(uuid "3342122b-7325-4f6e-b8b1-9ff34c5f42c6")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R9")
 					(unit 1)
@@ -16115,7 +16147,7 @@
 			(uuid "f3f68165-c8fc-4c88-8f1a-c2d0b341a68c")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0107")
 					(unit 1)
@@ -16246,7 +16278,7 @@
 			(uuid "3c17c8f4-7865-46db-a41c-2224eae49ccf")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0122")
 					(unit 1)
@@ -16457,7 +16489,7 @@
 			(uuid "4e8ea7d8-3140-479b-8e06-25071ed4b12a")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U4")
 					(unit 1)
@@ -16526,7 +16558,7 @@
 			(uuid "7277e2a2-9389-4026-b061-cb43b8b66d9c")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C21")
 					(unit 1)
@@ -16594,7 +16626,7 @@
 			(uuid "5f544481-11f6-4c6e-8cb4-10b46d296f65")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R25")
 					(unit 1)
@@ -16664,7 +16696,7 @@
 			(uuid "8a25ad1f-7d8f-4394-a97e-50806564e024")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C12")
 					(unit 1)
@@ -16730,7 +16762,7 @@
 			(uuid "066bfef9-4de8-4afc-b0d6-b0b2a92ba94a")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0126")
 					(unit 1)
@@ -16800,7 +16832,7 @@
 			(uuid "ae779942-65f8-452e-83de-fe74710777e1")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R24")
 					(unit 1)
@@ -16869,7 +16901,7 @@
 			(uuid "eeec9ab8-0925-476d-9b95-1ceb74b1849a")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R35")
 					(unit 1)
@@ -16935,7 +16967,7 @@
 			(uuid "2b5895f5-7a65-4042-9256-9d542ed62df7")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0163")
 					(unit 1)
@@ -17005,7 +17037,7 @@
 			(uuid "17c78e9a-8c8a-4529-9bf7-4209099973e2")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C9")
 					(unit 1)
@@ -17108,7 +17140,7 @@
 			(uuid "80b88498-d651-4451-9059-c04b75c8b278")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U3")
 					(unit 2)
@@ -17176,7 +17208,7 @@
 			(uuid "dd55ba5f-a532-4571-b7c1-07f11181bce0")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C6")
 					(unit 1)
@@ -17280,7 +17312,7 @@
 			(uuid "0f02b4d4-a5f6-4489-8e4d-0ad77aed9f43")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U3")
 					(unit 1)
@@ -17350,7 +17382,7 @@
 			(uuid "8ad5adc9-598b-4f13-851d-93e26aa92c37")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U8")
 					(unit 1)
@@ -17428,7 +17460,7 @@
 			(uuid "9b4e91d6-1e2c-4ab0-87cb-fc2ef911842e")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D10")
 					(unit 1)
@@ -17494,7 +17526,7 @@
 			(uuid "2356f350-f108-4e45-82a3-7aa0ff442753")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR03")
 					(unit 1)
@@ -17559,7 +17591,7 @@
 			(uuid "c3dc9ef4-945b-4146-90b5-28a6dda70ffd")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0148")
 					(unit 1)
@@ -17692,7 +17724,7 @@
 			(uuid "6ef7a80b-9d72-417a-930e-cdde620e1ada")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C1")
 					(unit 1)
@@ -17759,7 +17791,7 @@
 			(uuid "3c338714-1f8d-485a-9ea9-d272a0d985a7")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R30")
 					(unit 1)
@@ -17824,7 +17856,7 @@
 			(uuid "2368d988-f5a4-4e1c-8be5-46556c113b3d")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0115")
 					(unit 1)
@@ -17928,7 +17960,7 @@
 			(uuid "0f02b4d4-a5f6-4489-8e4d-0ad77aed9f41")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U3")
 					(unit 3)
@@ -18073,7 +18105,7 @@
 			(uuid "aaea75ab-f2bd-400b-9cf1-875211b61498")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R28")
 					(unit 1)
@@ -18273,7 +18305,7 @@
 			(uuid "f787e55a-f72e-499f-98c8-20e7572d9c77")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R14")
 					(unit 1)
@@ -18339,7 +18371,7 @@
 			(uuid "fb6b2140-7d81-46c2-9b59-f77b66ac9320")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0161")
 					(unit 1)
@@ -18406,7 +18438,7 @@
 			(uuid "4b5d3360-d965-4d82-b32a-acef4e50b511")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0130")
 					(unit 1)
@@ -18475,7 +18507,7 @@
 			(uuid "2bb6310c-4668-432e-a4b1-1a45d400e107")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C26")
 					(unit 1)
@@ -18540,7 +18572,7 @@
 			(uuid "d0980cd0-6168-479e-88c0-7c7b11f5671d")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0150")
 					(unit 1)
@@ -18607,7 +18639,7 @@
 			(uuid "a5105c6c-029e-4564-92c9-1a064a6cc638")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R18")
 					(unit 1)
@@ -18818,7 +18850,7 @@
 			(uuid "8ce4e694-fbab-45fc-8bab-01fd294bdaa1")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U4")
 					(unit 4)
@@ -18891,7 +18923,7 @@
 			(uuid "fe8879a1-80fe-47d6-9624-f6d69be0fd74")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "Q6")
 					(unit 1)
@@ -19091,7 +19123,7 @@
 			(uuid "e0d8c102-4fa8-4012-b6a6-2db66ca9fb15")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R17")
 					(unit 1)
@@ -19223,7 +19255,7 @@
 			(uuid "eef399a7-d4f8-46cc-a168-d8410e517951")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#FLG03")
 					(unit 1)
@@ -19327,7 +19359,7 @@
 			(uuid "0f02b4d4-a5f6-4489-8e4d-0ad77aed9f42")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U3")
 					(unit 4)
@@ -19458,7 +19490,7 @@
 			(uuid "35817b51-140f-4004-8b4a-37db32403614")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0162")
 					(unit 1)
@@ -19523,7 +19555,7 @@
 			(uuid "5961bdbd-7f66-4e8d-a931-dd08fe13b57d")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0117")
 					(unit 1)
@@ -19601,7 +19633,7 @@
 			(uuid "2227225f-fd01-4bbf-875b-48c8b95e557f")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D8")
 					(unit 1)
@@ -19676,7 +19708,7 @@
 			(uuid "9df35dc2-855c-4ffc-bbbc-77b857471749")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D5")
 					(unit 1)
@@ -19814,7 +19846,7 @@
 			(uuid "c5b9d5df-c809-495a-82fc-c68fa1b815fa")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D1")
 					(unit 1)
@@ -19884,7 +19916,7 @@
 			(uuid "3f64d555-d340-4694-ab54-9be8f8824028")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R27")
 					(unit 1)
@@ -19949,7 +19981,7 @@
 			(uuid "63b06e06-1b9c-46de-90c7-26e9e35c9b84")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0136")
 					(unit 1)
@@ -20015,7 +20047,7 @@
 			(uuid "40259279-d2ac-4863-ae3e-ee10f7ac9335")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0120")
 					(unit 1)
@@ -20081,7 +20113,7 @@
 			(uuid "1ec6d908-1745-46f8-a193-fb234371c0ec")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0101")
 					(unit 1)
@@ -20235,7 +20267,7 @@
 			(uuid "d5848014-10f3-41af-a4e9-19d5f2538d6a")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "J5")
 					(unit 1)
@@ -20303,7 +20335,7 @@
 			(uuid "9c52bc8f-7e4a-432f-ad74-aa63eef736de")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R10")
 					(unit 1)
@@ -20313,7 +20345,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 458.47 55.88 0)
+		(at 444.5 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20321,7 +20353,7 @@
 		(dnp no)
 		(uuid "53dfd349-9575-4f1f-9e0c-1cd52876116d")
 		(property "Reference" "#PWR014"
-			(at 458.47 59.69 0)
+			(at 444.5 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20330,7 +20362,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 458.851 51.4858 0)
+			(at 444.881 51.4858 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20338,7 +20370,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 458.47 55.88 0)
+			(at 444.5 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20347,7 +20379,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 458.47 55.88 0)
+			(at 444.5 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20356,7 +20388,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 458.47 55.88 0)
+			(at 444.5 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20441,7 +20473,7 @@
 			(uuid "caecbfab-ba06-4a58-88ed-c8d1c5ced8ad")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D2")
 					(unit 1)
@@ -20515,7 +20547,7 @@
 			(uuid "57b3c704-e02e-41cd-abb7-a88a1f867f9f")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "Q3")
 					(unit 1)
@@ -20649,7 +20681,7 @@
 			(uuid "1b29d55a-4ac7-48a2-a605-4e2fa8fca677")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C3")
 					(unit 1)
@@ -20719,7 +20751,7 @@
 			(uuid "b6d5a06b-1fdf-40f9-a31a-1a03b58bf853")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U7")
 					(unit 1)
@@ -20787,7 +20819,7 @@
 			(uuid "85000e25-57ad-4228-895a-3f6bbab759b1")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R13")
 					(unit 1)
@@ -20852,7 +20884,7 @@
 			(uuid "3d9e4a36-955d-434a-9834-f30541e18fc5")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0139")
 					(unit 1)
@@ -20918,7 +20950,7 @@
 			(uuid "7945f84e-1355-49ea-96c1-ca4f690be3bd")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0123")
 					(unit 1)
@@ -20988,7 +21020,7 @@
 			(uuid "28f0e13e-1b1b-4aa7-9a41-8de816e92f7e")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R1")
 					(unit 1)
@@ -21053,7 +21085,7 @@
 			(uuid "7ea6aeea-8836-44d5-8dfe-854dd628633e")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0135")
 					(unit 1)
@@ -21063,7 +21095,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 453.39 63.5 0)
+		(at 439.42 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21071,7 +21103,7 @@
 		(dnp no)
 		(uuid "6047b243-4d63-48ee-a341-c2fd5d9dbddc")
 		(property "Reference" "C19"
-			(at 454.914 60.96 0)
+			(at 440.944 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21080,7 +21112,7 @@
 			)
 		)
 		(property "Value" "4.7uF"
-			(at 454.406 65.786 0)
+			(at 440.436 65.786 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21089,7 +21121,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 454.3552 67.31 0)
+			(at 440.3852 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21098,7 +21130,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 453.39 63.5 0)
+			(at 439.42 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21107,7 +21139,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 453.39 63.5 0)
+			(at 439.42 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21122,7 +21154,7 @@
 			(uuid "b524220c-1d00-47c7-9616-936272d5b0a9")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C19")
 					(unit 1)
@@ -21329,7 +21361,7 @@
 			(uuid "d6acd7d8-be88-44e1-b296-6825bd1cedd1")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "X1")
 					(unit 1)
@@ -21394,7 +21426,7 @@
 			(uuid "480b3da9-c079-448e-ad9f-48130692a4af")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0160")
 					(unit 1)
@@ -21464,7 +21496,7 @@
 			(uuid "faa9a1fa-a3f6-4afb-8ef2-364d6ebed8b2")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R3")
 					(unit 1)
@@ -21534,7 +21566,7 @@
 			(uuid "de1fe6ad-dd70-4534-b1c0-130c89eb1aa1")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R26")
 					(unit 1)
@@ -21603,7 +21635,7 @@
 			(uuid "766a57f3-4c65-48e6-9ba0-78f7b34952c9")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C17")
 					(unit 1)
@@ -21669,7 +21701,7 @@
 			(uuid "7a3b67f6-c2b4-4633-9a74-12209640f79d")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0143")
 					(unit 1)
@@ -21739,7 +21771,7 @@
 			(uuid "69da2ce7-eedd-4255-81c3-b13158fcbabc")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R21")
 					(unit 1)
@@ -21851,7 +21883,7 @@
 			(uuid "3c449a9f-1d5b-4d93-bf3f-d0b879570c36")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U5")
 					(unit 1)
@@ -21917,7 +21949,7 @@
 			(uuid "c78d76e7-e240-4297-ab3e-438391d1c4c5")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0133")
 					(unit 1)
@@ -21984,7 +22016,7 @@
 			(uuid "9752d76e-7f1c-4ac8-978c-c7200c8a72ca")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0156")
 					(unit 1)
@@ -22054,7 +22086,7 @@
 			(uuid "5e03a400-6999-432f-9926-368065057d02")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R36")
 					(unit 1)
@@ -22119,7 +22151,7 @@
 			(uuid "6fefa0c6-8ef1-418b-8e8e-a62c00040fe1")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0149")
 					(unit 1)
@@ -22184,7 +22216,7 @@
 			(uuid "c8348c61-6d9b-41c8-89f6-2e1a7a11b075")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0140")
 					(unit 1)
@@ -22336,7 +22368,7 @@
 			(uuid "e2db4d07-8191-49e9-b80e-238cb5611fc0")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U6")
 					(unit 1)
@@ -22406,7 +22438,7 @@
 			(uuid "39e41321-b144-4c3c-918d-3df905987077")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R15")
 					(unit 1)
@@ -22475,7 +22507,7 @@
 			(uuid "a470f70b-6c3a-4726-9ba6-eb38d5341715")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C23")
 					(unit 1)
@@ -22550,7 +22582,7 @@
 			(uuid "086e151d-9c11-49bf-b492-19dabcefd08a")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D6")
 					(unit 1)
@@ -22630,7 +22662,7 @@
 			(uuid "70bf36b4-355b-49dd-a2cc-0fabb721eb17")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "J3")
 					(unit 1)
@@ -22700,7 +22732,7 @@
 			(uuid "c712b70d-2a50-4959-b911-17a2a12a48f2")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R22")
 					(unit 1)
@@ -22765,7 +22797,7 @@
 			(uuid "81b1a539-cbe5-4f26-970b-68f5908f5735")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0157")
 					(unit 1)
@@ -22975,7 +23007,7 @@
 			(uuid "58dee365-5736-4d8d-b232-82c081261119")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D9")
 					(unit 1)
@@ -23042,7 +23074,7 @@
 			(uuid "08174d73-8528-4731-a53f-864f962e4d97")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R19")
 					(unit 1)
@@ -23173,7 +23205,7 @@
 			(uuid "db521267-60e0-4e13-a335-343657342c5b")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "TP3")
 					(unit 1)
@@ -23243,7 +23275,7 @@
 			(uuid "16f8de55-3239-4d72-b3b7-cda5cb9ba47a")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C34")
 					(unit 1)
@@ -23312,7 +23344,7 @@
 			(uuid "6b3b41bf-d42e-4493-8db8-0e52f23aa8f3")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C22")
 					(unit 1)
@@ -23322,7 +23354,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 463.55 63.5 0)
+		(at 449.58 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -23330,7 +23362,7 @@
 		(dnp no)
 		(uuid "81dc0029-f0ab-4754-972c-528c1eab7987")
 		(property "Reference" "C18"
-			(at 465.074 60.706 0)
+			(at 451.104 60.706 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23339,7 +23371,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 464.312 68.58 0)
+			(at 450.342 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23348,7 +23380,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 464.5152 67.31 0)
+			(at 450.5452 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23357,7 +23389,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 463.55 63.5 0)
+			(at 449.58 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23366,7 +23398,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 463.55 63.5 0)
+			(at 449.58 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23381,7 +23413,7 @@
 			(uuid "c890efba-81e4-4590-a848-ffb87bbc4d9f")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C18")
 					(unit 1)
@@ -23446,7 +23478,7 @@
 			(uuid "b42fc7b5-67ba-4160-bc1a-3e70016dec9b")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0134")
 					(unit 1)
@@ -23513,7 +23545,7 @@
 			(uuid "82816e8f-e694-484f-b0c2-1ced9a4d9395")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R6")
 					(unit 1)
@@ -23580,9 +23612,75 @@
 			(uuid "b1267714-5d5e-4db1-be45-ccc9d249e609")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0159")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 472.44 38.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "855e6bdc-aa81-4fa3-9a1e-209966d361a9")
+		(property "Reference" "#PWR023"
+			(at 472.44 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 472.44 33.9669 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 472.44 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 472.44 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 472.44 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "887f2909-5bc5-4c57-a23c-518eb5397c65")
+		)
+		(instances
+			(project "filestick"
+				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -23649,7 +23747,7 @@
 			(uuid "b6fedba4-16fc-4ace-8aef-48a1db659eaa")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "FB1")
 					(unit 1)
@@ -23723,7 +23821,7 @@
 			(uuid "bc26b97f-da8a-4b9f-b3f7-725214a076f8")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "Q2")
 					(unit 1)
@@ -23789,7 +23887,7 @@
 			(uuid "b33d55cd-2ddb-49b6-a028-5c06e121db39")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0129")
 					(unit 1)
@@ -23855,7 +23953,7 @@
 			(uuid "30192e90-2d28-4dea-9dc7-1b8bb59fb6a0")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0113")
 					(unit 1)
@@ -23920,7 +24018,7 @@
 			(uuid "a5121651-38f1-4e57-b439-843000d3fbe2")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0155")
 					(unit 1)
@@ -23998,7 +24096,7 @@
 			(uuid "677449a5-8dac-486b-8bab-6e78bc4732c7")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D11")
 					(unit 1)
@@ -24207,7 +24305,7 @@
 			(uuid "aa9b09d6-2d4e-493a-85c7-38af000cf7ad")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U4")
 					(unit 2)
@@ -24313,7 +24411,7 @@
 			(uuid "7ea5a5b0-4c93-4a87-adcf-d04fadfedf27")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U3")
 					(unit 5)
@@ -24380,7 +24478,7 @@
 			(uuid "a7e8b557-768e-40ef-836e-435c38b22fe7")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R31")
 					(unit 1)
@@ -24446,7 +24544,7 @@
 			(uuid "8cd64e20-9f27-4631-b23b-ffe00b766a57")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0127")
 					(unit 1)
@@ -24532,7 +24630,7 @@
 			(uuid "c975f36f-c4d6-4574-b78d-389d7b03c209")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "J9")
 					(unit 1)
@@ -24601,7 +24699,7 @@
 			(uuid "e72194e2-d614-449f-81a4-ffd7f56b4c2d")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C20")
 					(unit 1)
@@ -24667,7 +24765,7 @@
 			(uuid "06b955c1-27fa-4bf7-987b-4fed06ef116d")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0147")
 					(unit 1)
@@ -24736,7 +24834,7 @@
 			(uuid "38aa1f49-12a3-445e-90fc-9005aef80ab0")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C11")
 					(unit 1)
@@ -24869,7 +24967,7 @@
 			(uuid "a4a60244-282f-4ab8-807c-c2521622367d")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0153")
 					(unit 1)
@@ -25146,7 +25244,7 @@
 			(uuid "0443b509-488b-4b88-ab2c-9b4694dfb16f")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#FLG01")
 					(unit 1)
@@ -25212,7 +25310,7 @@
 			(uuid "1f36b5ac-3c7b-4504-99e8-b480c38ffef2")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0121")
 					(unit 1)
@@ -25278,7 +25376,7 @@
 			(uuid "1815f226-e7f1-4196-8008-5aa261481ba3")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0145")
 					(unit 1)
@@ -25347,7 +25445,7 @@
 			(uuid "9ce5cd45-0b79-4983-9c16-ff5b8858532e")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C4")
 					(unit 1)
@@ -25413,7 +25511,7 @@
 			(uuid "0204e228-a053-482d-9368-1a8118241293")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0112")
 					(unit 1)
@@ -25481,7 +25579,7 @@
 			(uuid "b57c3224-b386-4363-b301-ab32f778eebc")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R20")
 					(unit 1)
@@ -25556,7 +25654,7 @@
 			(uuid "8711f306-d1f7-400a-98ba-91023172200e")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D3")
 					(unit 1)
@@ -25624,7 +25722,7 @@
 			(uuid "094cc2e7-53c8-41c1-9286-8062496c334e")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C16")
 					(unit 1)
@@ -25691,9 +25789,79 @@
 			(uuid "bd586b5b-69fe-4deb-b24f-96c9d4352a66")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 472.44 41.91 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "aefa3387-fbd1-417d-8059-f4c2debaea25")
+		(property "Reference" "R39"
+			(at 474.218 40.6978 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "36k"
+			(at 474.218 43.1221 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 470.662 41.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 472.44 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 472.44 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "c0fa2204-e9ca-40d9-a82c-cf0d9db74342")
+		)
+		(pin "1"
+			(uuid "7fa32103-e81f-48ed-8d07-9b85f8759019")
+		)
+		(instances
+			(project "filestick"
+				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
+					(reference "R39")
 					(unit 1)
 				)
 			)
@@ -25761,7 +25929,7 @@
 			(uuid "2d04af26-15ef-41a4-9e92-5e1bc754d70b")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R23")
 					(unit 1)
@@ -25894,7 +26062,7 @@
 			(uuid "a43f2096-3240-4e1b-94e8-c31b20bba5eb")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R12")
 					(unit 1)
@@ -25960,7 +26128,7 @@
 			(uuid "7a7e5182-2810-4e5d-8314-21670fa8d015")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0102")
 					(unit 1)
@@ -26029,7 +26197,7 @@
 			(uuid "28849e25-0193-4372-ad92-73ff76acf30b")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C31")
 					(unit 1)
@@ -26096,7 +26264,7 @@
 			(uuid "04134e4f-e58b-408e-b547-5a4d957fee79")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R32")
 					(unit 1)
@@ -26163,7 +26331,7 @@
 			(uuid "6ac7ee50-4cb0-4dbd-9e5e-eddab2d517f6")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C32")
 					(unit 1)
@@ -26364,7 +26532,7 @@
 			(uuid "254702c7-74f2-46ab-87ae-7448057ee9ac")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C29")
 					(unit 1)
@@ -26441,7 +26609,7 @@
 			(uuid "6023031d-4eb0-44cb-a7ec-9885ff739464")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "Q5")
 					(unit 1)
@@ -26529,7 +26697,7 @@
 			(uuid "eb4fbfaa-5621-465e-b414-e8942506c331")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "U2")
 					(unit 1)
@@ -26596,7 +26764,7 @@
 			(uuid "48d6f90f-c2a8-4f09-8778-bf9a744065b6")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0152")
 					(unit 1)
@@ -26661,9 +26829,79 @@
 			(uuid "0ded2b28-08e5-4fcb-ae52-9f55029a4fa2")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0151")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 462.28 41.91 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c873f839-b971-4593-acbd-f594f7a338f2")
+		(property "Reference" "R38"
+			(at 464.058 40.6978 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "36k"
+			(at 464.058 43.1221 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 460.502 41.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 462.28 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 462.28 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e69b7ad3-6396-4504-ad93-ab9810671cfe")
+		)
+		(pin "2"
+			(uuid "efe68928-dd21-4d31-864a-4e30fa78c826")
+		)
+		(instances
+			(project "filestick"
+				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
+					(reference "R38")
 					(unit 1)
 				)
 			)
@@ -26727,7 +26965,7 @@
 			(uuid "124c6633-aedc-47f3-a53d-d9818be9e7a8")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0125")
 					(unit 1)
@@ -26804,7 +27042,7 @@
 			(uuid "8df1945b-cd85-413a-bc4d-6c55da2a5d06")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "J1")
 					(unit 1)
@@ -26870,7 +27108,7 @@
 			(uuid "82688f9b-1076-4c23-b57f-e51130f81933")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0111")
 					(unit 1)
@@ -26940,7 +27178,7 @@
 			(uuid "8e20f093-5ab5-47d5-909b-a9db2ef67208")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R37")
 					(unit 1)
@@ -27010,7 +27248,7 @@
 			(uuid "62d58721-527c-4754-8528-ca404ee191d3")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R33")
 					(unit 1)
@@ -27075,7 +27313,7 @@
 			(uuid "4019f7ab-f8bc-48d1-afbc-60907a85815f")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0137")
 					(unit 1)
@@ -27144,7 +27382,7 @@
 			(uuid "0d48fd37-d890-4e61-bb05-2decd15a932e")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C30")
 					(unit 1)
@@ -27212,7 +27450,7 @@
 			(uuid "b884c3c2-7f01-45f6-85c8-527ea050b2ab")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C5")
 					(unit 1)
@@ -27348,7 +27586,7 @@
 			(uuid "a5fed093-d3f4-474b-a0c9-413a4d407cf1")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R34")
 					(unit 1)
@@ -27415,7 +27653,7 @@
 			(uuid "ca6ff1fa-fde9-4ca2-8b81-613ee8e066c6")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "TP1")
 					(unit 1)
@@ -27482,7 +27720,7 @@
 			(uuid "abe5da39-c408-4d7f-b086-3fa0e96fa051")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R29")
 					(unit 1)
@@ -27551,7 +27789,7 @@
 			(uuid "1a371c82-1889-4bab-bfc9-568992b4a1af")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C24")
 					(unit 1)
@@ -27638,7 +27876,7 @@
 			(uuid "cece92bf-d68b-4c9d-a415-af9d3bea26fd")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D12")
 					(unit 1)
@@ -27713,7 +27951,7 @@
 			(uuid "1c33d8f6-8827-4165-abed-2b9de7774e9c")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "Q1")
 					(unit 1)
@@ -27778,7 +28016,7 @@
 			(uuid "8d2afdad-8e45-487a-b56e-53cac963ea74")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0138")
 					(unit 1)
@@ -27852,7 +28090,7 @@
 			(uuid "76702b08-8f0b-4c2b-a9ea-a8efebb17947")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "Q4")
 					(unit 1)
@@ -27919,7 +28157,7 @@
 			(uuid "6d0c4124-a5bb-4306-9da4-a0e164ccb939")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R11")
 					(unit 1)
@@ -27988,7 +28226,7 @@
 			(uuid "81e5f502-94c3-4a39-8306-dcb355aa7039")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C25")
 					(unit 1)
@@ -28054,7 +28292,7 @@
 			(uuid "d4e7abe0-a51c-4bbe-8393-dab8f55516de")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0106")
 					(unit 1)
@@ -28132,7 +28370,7 @@
 			(uuid "0aec88bc-9cc5-4eb4-9e59-f772de7686df")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D7")
 					(unit 1)
@@ -28202,7 +28440,7 @@
 			(uuid "b00c9509-94d0-42be-92e5-f7122cafafa5")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R2")
 					(unit 1)
@@ -28272,7 +28510,7 @@
 			(uuid "3ea54e13-a017-438a-8c56-e52840ab4482")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C8")
 					(unit 1)
@@ -28339,7 +28577,7 @@
 			(uuid "09bbd68a-10de-463c-aee8-62032ef26e68")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R5")
 					(unit 1)
@@ -28409,9 +28647,75 @@
 			(uuid "9e62963c-26c6-4084-a5d3-e502a1f2b7a8")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 462.28 38.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ede27cc2-45a9-403a-b0c7-20a758de0bf5")
+		(property "Reference" "#PWR022"
+			(at 462.28 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 462.28 33.9669 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 462.28 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 462.28 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 462.28 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8e81f468-019c-4279-9a1c-6064bf2a52c7")
+		)
+		(instances
+			(project "filestick"
+				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -28475,7 +28779,7 @@
 			(uuid "a456bf47-2e57-4779-b1a9-df53360a7774")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR02")
 					(unit 1)
@@ -28548,7 +28852,7 @@
 			(uuid "8a758b3d-224e-49dc-bc48-c35e12da5b16")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "D4")
 					(unit 1)
@@ -28618,7 +28922,7 @@
 			(uuid "c46dc4d9-1387-4821-9d0d-5e816063ea1c")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R4")
 					(unit 1)
@@ -28686,7 +28990,7 @@
 			(uuid "4619552e-fcd4-4e9a-b413-77ee039ee2bf")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "C10")
 					(unit 1)
@@ -28751,7 +29055,7 @@
 			(uuid "e13a7a92-6ec8-48cc-bdf3-2920c3372c3c")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0154")
 					(unit 1)
@@ -28846,7 +29150,7 @@
 			(uuid "ab4e83e6-17e8-4d7c-adf0-94b45ee91431")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "J2")
 					(unit 1)
@@ -28911,7 +29215,7 @@
 			(uuid "b7332a65-0cc2-4016-8f1b-db1de69bbd62")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0158")
 					(unit 1)
@@ -28978,7 +29282,7 @@
 			(uuid "446c0476-b6d6-4c91-ad07-e843ee0f2370")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#FLG02")
 					(unit 1)
@@ -29046,7 +29350,7 @@
 			(uuid "4af3e508-cf2d-4114-a089-8b1d671897aa")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "R7")
 					(unit 1)
@@ -29111,7 +29415,7 @@
 			(uuid "a08c1581-2a2c-4021-a11c-c5c596acc528")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0119")
 					(unit 1)
@@ -29176,7 +29480,7 @@
 			(uuid "c6221088-4218-44af-adc5-0330e2b7df60")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#FLG04")
 					(unit 1)
@@ -29280,7 +29584,7 @@
 			(uuid "57ca649d-4b1f-4364-b7cf-de4f1d47a29e")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "J7")
 					(unit 1)
@@ -29346,7 +29650,7 @@
 			(uuid "82d0801b-4b5b-49c0-bba1-1c4b75de1201")
 		)
 		(instances
-			(project ""
+			(project "filestick"
 				(path "/95824e06-03f1-46f5-96c9-e8b8f808e74a"
 					(reference "#PWR0110")
 					(unit 1)
