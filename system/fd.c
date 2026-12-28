@@ -201,7 +201,7 @@ FD *fd_alloc(int *fdnum) {
 //-----------------------------------------------------------------------
 // Get an fd entry from its integer value
 FD *get_fdentry(int fd) {
-   if(fd < 0 || fd > MAX_FILE_DESCRIPTORS)
+   if(fd < 0 || fd >= MAX_FILE_DESCRIPTORS)
       return NULL;
 
    return &fdtable[fd];
