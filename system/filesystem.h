@@ -85,6 +85,7 @@ int mount_attach(const char *drive, const char *src, const FSfunction *fsfunc,
                  void *data);
 Mount *mount_find(const char *path);
 void mount_set_current(const Mount *mnt);
+const char *path_skip_drive(const char *path);
 
 void init_dirs(void);
 

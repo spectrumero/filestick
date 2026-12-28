@@ -30,6 +30,7 @@
 
 #include "filesystem.h"
 #include "fatfs.h"
+#include "netfs.h"
 #include "strlcpy.h"
 
 // Filesystem types that can be mounted
@@ -38,6 +39,7 @@ static const struct {
    const FSfunction  *fsfunc;
 } fstypes[] = {
    { .name = "fatfs",   .fsfunc = &fatfs_func },
+   { .name = "netfs",   .fsfunc = &netfs_func },
    { .name = NULL }
 };
 
@@ -55,6 +57,14 @@ static size_t drive_len(const char *path)
       if(path[i] == ':') return i;
    }
    return 0;
+}
+
+//----------------------------------------------------------------------
+// The part of a path after any drive prefix
+const char *path_skip_drive(const char *path)
+{
+   size_t len = drive_len(path);
+   return len ? path + len + 1 : path;
 }
 
 //----------------------------------------------------------------------

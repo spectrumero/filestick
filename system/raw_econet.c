@@ -31,6 +31,7 @@
 #include "fd.h"
 #include "raw_econet.h"
 #include "sysdefs.h"
+#include "time.h"
 #include <sys/econet.h>
 
 #include "printk.h"
@@ -50,6 +51,10 @@ extern volatile uint8_t econet_port_list[256];
 
 // tx_flags read bits (econet_tx_buffered.v)
 #define TX_BUSY         2     // transmission requested or in progress
+
+// How long to wait for the network to be idle before sending. It never will
+// be if there's no clock, as the transmitter can't finish the last frame.
+#define IDLE_TIMEOUT_MS 2000
 
 // Hardware registers
 static volatile uint32_t *econet_state    = (uint32_t *)0x80011c;  // reg_status
@@ -212,6 +217,12 @@ ssize_t econet_peek(int fd)
 }
 
 ssize_t econet_write(int fd, const void *ptr, size_t count) {
+   int rc = econet_send(&fd_tx_destmap[fd], 0x80, ptr, count);
+   return rc < 0 ? rc : count;
+}
+
+int econet_send(const struct econet_addr *dest, uint8_t flag,
+                const void *ptr, size_t count) {
    uint8_t *scout_buf = (uint8_t *)0x820000;
    uint8_t *data_buf  = (uint8_t *)0x820008;
 
@@ -223,7 +234,6 @@ ssize_t econet_write(int fd, const void *ptr, size_t count) {
    econet_timeout_state = 0;
 
    // Validate that there is a valid destination
-   struct econet_addr *dest = &fd_tx_destmap[fd];
    if(dest->station == 0) return -EDESTADDRREQ;
 
    // wait until idle:
@@ -236,12 +246,14 @@ ssize_t econet_write(int fd, const void *ptr, size_t count) {
    // The check is made with interrupts off, so the ISR can't start handling
    // a frame between the check and setting up the transmission.
    *led = 0;
+   uint64_t give_up = get_ms() + IDLE_TIMEOUT_MS;
    for(;;) {
       DISABLE_INTERRUPTS
       if(!(*econet_state & 3) && econet_handshake_state <= STATE_WAITSCOUT &&
          !(*tx_flags & TX_BUSY))
          break;
       ENABLE_INTERRUPTS
+      if(get_ms() > give_up) return -ENETDOWN;
    }
 
    // This is not a turnaround (reply). Set now the transmitter is idle: the
@@ -253,7 +265,7 @@ ssize_t econet_write(int fd, const void *ptr, size_t count) {
 
    // Set up the scout frame
    *((uint32_t *)scout_buf) = addr;
-   *(scout_buf + 4) = 0x80;            // scout flag
+   *(scout_buf + 4) = flag;            // scout flag
    *(scout_buf + 5) = dest->port;
 
    // Set up the data frame
@@ -285,7 +297,44 @@ ssize_t econet_write(int fd, const void *ptr, size_t count) {
       return -ETIMEDOUT;
    }
 
-   return count;
+   return 0;
+}
+
+void econet_listen(uint8_t port) {
+   econet_port_list[port] = ECONET_KERNEL_FD;
+}
+
+void econet_unlisten(uint8_t port) {
+   econet_port_list[port] = 0;
+}
+
+ssize_t econet_recv(const struct econet_addr *src, void *ptr, size_t count,
+                    uint32_t timeout_ms) {
+   uint64_t give_up = get_ms() + timeout_ms;
+
+   for(;;) {
+      while(!(econet_port_list[src->port] & 0x80)) {
+         if(get_ms() > give_up) return -ETIMEDOUT;
+      }
+
+      // Take the frame before copying it. The sender may send another one
+      // straight away, which replaces the start and length, but not the data
+      // because the hardware puts it further on in the circular buffer.
+      DISABLE_INTERRUPTS
+      uint8_t *frame = ((uint8_t *)0x810000) + econet_buf_start;
+      size_t len = econet_buf_len;
+      econet_port_list[src->port] = ECONET_KERNEL_FD;
+      ENABLE_INTERRUPTS
+
+      // The frame starts with the sender's address. Ignore other stations.
+      if(len < 2 || frame[0] != src->station || frame[1] != src->net)
+         continue;
+
+      len -= 2;
+      if(len > count) len = count;
+      memcpy(ptr, frame + 2, len);
+      return len;
+   }
 }
 
 int econet_close(int fd) {

@@ -43,6 +43,7 @@ need a separate clock and terminators for a small Econet.
 Has an interactive mode for use as the system console and raw mode for
 transferring files over USB etc.
 * FAT support using FatFS for both microSD and built-in flash.
+* Client for Acorn compatible Econet file servers: `mount net <station> <user> [password]`, then use paths starting `net:`.
 * RGB LED, useful for showing system activity.
 * C / C++ programming made easy with newlib and GCC riscv cross compiler,
 and a lightweight library and specs file for system-specifics.

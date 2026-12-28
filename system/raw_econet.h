@@ -26,6 +26,9 @@
 
 #include <stdlib.h>
 #include <stdint.h>
+#include <sys/econet.h>
+
+#include "fd.h"
 
 #define ECONET_TXBUFSZ     2048
 #define ECONET_RXBUFSZ     2048
@@ -49,6 +52,27 @@ ssize_t econet_read(int fd, void *ptr, size_t count);
 ssize_t econet_peek(int fd);
 ssize_t econet_write(int fd, const void *ptr, size_t count);
 int econet_close(int fd);
+
+// Interface for use within the system
+#define ECONET_KERNEL_FD   0x7F        // marks ports that aren't owned by an fd
+
+extern uint16_t econet_address;        // our network and station, 0 = not set
+
+// Send a frame. flag is the scout's control byte. Returns 0 or a negative
+// errno: EHOSTUNREACH if the station isn't listening, ETIMEDOUT if it
+// didn't acknowledge the data, ENETDOWN if the network never became idle.
+int econet_send(const struct econet_addr *dest, uint8_t flag,
+                const void *ptr, size_t count);
+
+// Start and stop accepting frames on a port. Only between these calls are
+// frames for the port acknowledged. Starting discards any unread frame.
+void econet_listen(uint8_t port);
+void econet_unlisten(uint8_t port);
+
+// Wait for a frame from a station on a port being listened to (src->port).
+// Copies up to count bytes of it, and returns how many.
+ssize_t econet_recv(const struct econet_addr *src, void *ptr, size_t count,
+                    uint32_t timeout_ms);
 
 #endif
 

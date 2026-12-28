@@ -206,13 +206,24 @@ directory.
 
 **chdir (49)** `r% = ECALL(49, path%)`
 
-**mount (40)** `r% = ECALL(40, src%, 0, fstype%, 0, 0)`
-mounts a FAT filesystem. src% is the string `sd` or `flash`, and
-fstype% must be `fatfs`. The target, flags and data are ignored (pass
-0): the SD card is always drive 1 and the flash drive 0.
+**mount (40)** `r% = ECALL(40, src%, target%, fstype%, 0, data%)`
+mounts a filesystem. fstype% is one of these strings:
 
-**umount (39)** `r% = ECALL(39, drive%)` where drive% is the string `flash`
-or `0:` (flash), or `sd` or `1:` (SD card).
+* `fatfs`: src% is the string `sd` or `flash`. The target and data are
+  ignored (pass 0): the SD card is always drive 1 and the flash drive 0.
+* `netfs`: logs on to an Econet file server. src% is its station number as
+  a string, e.g. `254`, or `1.254` if it's on another network. target% is
+  the drive name, e.g. `fs:`, or 0 for `net:`. data% is the user name,
+  followed by a space and the password if there is one. Our own station
+  number must have been set first (`configure netstation`).
+
+Paths on a file server look the same as others, e.g. `net:/dir/file.txt`,
+and are converted to the server's format (`$.dir.file/txt`). Names can be up
+to 10 characters long, without spaces or wildcards.
+
+**umount (39)** `r% = ECALL(39, drive%)` where drive% is the drive (`0:`,
+`1:`, `net:`) or what was mounted (`flash`, `sd`, `254`). Unmounting a file
+server logs off and closes any files open there.
 
 **rename (1034)** `r% = ECALL(1034, old%, new%)` renames a file, replacing
 new% if it exists. Both paths must be on the same drive (-18 if not).

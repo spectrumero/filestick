@@ -85,7 +85,7 @@ void i_hexdump(int argc, char **argv)
 void i_ls(int argc, char **argv)
 {
    struct dirent entry;
-   int dhnd = opendir("");
+   int dhnd = opendir(argc > 1 ? argv[1] : "");
    if(dhnd < 0) {
       perror("opendir");
       return;
@@ -217,12 +217,22 @@ void i_mv(int argc, char **argv)
 // Filesystems
 void i_mount(int argc, char **argv)
 {
-    if(argc != 2) {
-        printf("usage: mount [flash|sd]\n");
+    int rc;
+    if(argc == 2) {
+        rc = mount(argv[1], "", "fatfs", 0, NULL);
+    }
+    else if((argc == 4 || argc == 5) && !strcmp(argv[1], "net")) {
+        // the user name and password are sent as one string
+        char login[64];
+        snprintf(login, sizeof(login), argc == 5 ? "%s %s" : "%s", argv[3], argv[4]);
+        rc = mount(argv[2], "net:", "netfs", 0, login);
+    }
+    else {
+        printf("usage: mount [flash|sd]\n"
+               "       mount net <station> <user> [password]\n");
         return;
     }
 
-    int rc = mount(argv[1], "", "fatfs", 0, NULL);
     if(rc < 0) {
         perror("mount");
     }
@@ -231,7 +241,7 @@ void i_mount(int argc, char **argv)
 void i_umount(int argc, char **argv)
 {
     if(argc != 2) {
-        printf("usage: umount [flash|sd]\n");
+        printf("usage: umount [flash|sd|<drive>:]\n");
         return;
     }
 

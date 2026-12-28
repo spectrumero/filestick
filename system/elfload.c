@@ -33,6 +33,7 @@
 #include "console.h"
 #include "fd.h"
 #include "elfload.h"
+#include "exit.h"
 #include "brk.h"
 #include "printk.h"
 #include "init.h"
@@ -44,7 +45,7 @@ int elf_run(const char *args)
    uint8_t *user_sp = (uint8_t *)USER_SP;
    char *tmpargs;
    char *filename;
-   int status;
+   int status = 0;
 
    // make sure we're not going to overwrite the args
    // (e.g. new args are sufficiently large to overlap new user
@@ -67,6 +68,11 @@ int elf_run(const char *args)
       init_user_with_sp(user_sp, s);
    else
       printk("Unable to run %s\n", filename);
+
+   // Reading the program failed after it had started to replace the one that
+   // called us, so there's nothing to return to
+   if(status == EIO)
+      SYS_exit(status);
 
    return status;
 }
@@ -145,7 +151,11 @@ start_addr elf_load(const char *filename, uint32_t offset, int *status, void *st
 int elf_read_ehdr(int fd, uint32_t offset, Elf32_Ehdr *header)
 {
    SYS_lseek(fd, offset, SEEK_SET);
-   SYS_read(fd, header, sizeof(Elf32_Ehdr));
+   if(SYS_read(fd, header, sizeof(Elf32_Ehdr)) != sizeof(Elf32_Ehdr)) {
+      printk("Not an ELF file\n");
+      return ENOEXEC;
+   }
+
    uint32_t    *magic   = (uint32_t *)header;
    uint8_t     *class   = ((uint8_t *)header) + EI_CLASS;
    uint8_t     *eidata  = ((uint8_t *)header) + EI_DATA;
@@ -187,7 +197,8 @@ int elf_validate_phdr(int fd, uint32_t offset, Elf32_Ehdr *header)
    // Get the program headers and copy program data
    SYS_lseek(fd, offset + header->e_phoff, SEEK_SET);
    for(int i = 0; i < header->e_phnum; i++) {
-      SYS_read(fd, &phdr, sizeof(Elf32_Phdr));
+      if(SYS_read(fd, &phdr, sizeof(Elf32_Phdr)) != sizeof(Elf32_Phdr))
+         return ENOEXEC;
 
       if(phdr.p_type == PT_LOAD) {
          if(phdr.p_paddr < USRMEM_START) {
@@ -202,7 +213,8 @@ int elf_validate_phdr(int fd, uint32_t offset, Elf32_Ehdr *header)
 //------------------------------------------------------------------
 // Loads an ELF executable from the specified file descriptor.
 // Returns a start address or 0 on failure.
-// Status returned via *status
+// Status returned via *status. If this is EIO, user memory has been
+// overwritten.
 start_addr elf_load_fd(int fd, uint32_t offset, int *status, void *stack_ptr) 
 {
    Elf32_Ehdr header;
@@ -222,7 +234,10 @@ start_addr elf_load_fd(int fd, uint32_t offset, int *status, void *stack_ptr)
 
       SYS_lseek(fd, offset + header.e_phoff, SEEK_SET);
       for(int i = 0; i < header.e_phnum; i++) {
-         SYS_read(fd, &phdr, sizeof(Elf32_Phdr));
+         if(SYS_read(fd, &phdr, sizeof(Elf32_Phdr)) != sizeof(Elf32_Phdr)) {
+            *status = EIO;
+            return 0;
+         }
 
          // record current position
          off_t curpos = SYS_lseek(fd, 0, SEEK_CUR);
@@ -234,7 +249,10 @@ start_addr elf_load_fd(int fd, uint32_t offset, int *status, void *stack_ptr)
             }
 
             SYS_lseek(fd, offset + phdr.p_offset, SEEK_SET);
-            SYS_read(fd, (uint8_t *)phdr.p_paddr, phdr.p_filesz);
+            if(SYS_read(fd, (uint8_t *)phdr.p_paddr, phdr.p_filesz) != phdr.p_filesz) {
+               *status = EIO;
+               return 0;
+            }
             SYS_lseek(fd, curpos, SEEK_SET);
 
             // set the program break
