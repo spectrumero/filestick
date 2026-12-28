@@ -22,9 +22,10 @@
 ;THE SOFTWARE.
 */
 
-// file.c: mostly a wrapper around FatFS to provide POSIX-style open/read/write
-// close operations, and abstract away FatFS, integrating it with the other
-// open/read/write/close etc. operations we have on devices.
+// file.c: open files on FatFS filesystems. Mostly a wrapper around FatFS to
+// provide POSIX-style open/read/write close operations, and abstract away
+// FatFS, integrating it with the other open/read/write/close etc. operations
+// we have on devices.
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -38,8 +39,7 @@
 #include "spi_flashdev.h"
 #include "fd.h"
 #include "sysdefs.h"
-#include "ff.h"
-#include "filesystem.h"
+#include "fatfs.h"
 #include "printk.h"
 
 static FDfunction fileio_func = {
@@ -57,16 +57,11 @@ void init_fileio()
    memset(&fhnd, 0, sizeof(fhnd));
 }
 
-int fileio_open(const char *path, int flags, mode_t mode)
+int fatfs_open(Mount *mnt, const char *path, int flags, mode_t mode, FD *fd)
 {
-   int fdnum;
-   FD *fd = fd_alloc(&fdnum);
-   if(!fd)
-      return -EMFILE;
-
    fd->fdfunc = &fileio_func;
 
-   FIL *fp = &fhnd[fdnum - MIN_FD_NUMBER];
+   FIL *fp = &fhnd[fd->fd - MIN_FD_NUMBER];
 
    // translate posix open flags to FatFS flags
    uint8_t fatfs_flags = 0;
@@ -77,11 +72,6 @@ int fileio_open(const char *path, int flags, mode_t mode)
    if(flags & _FTRUNC)        fatfs_flags |= FA_CREATE_ALWAYS;
 
    FRESULT res = f_open(fp, path, fatfs_flags);
-
-   if(res == FR_OK) 
-      return fdnum;
-
-   fd_dealloc(fd);
    return fatfs_to_errno(res);
 }
 

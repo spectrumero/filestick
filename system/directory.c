@@ -22,87 +22,65 @@
 ;THE SOFTWARE.
 */
 
-// Directory access syscalls. These are somewhat minimal wrappers around
-// FatFS calls. The intention is to hide the filesystem implementation from
-// userland (which shouldn't ever need to know about FatFS).
+// Directory access syscalls. These allocate the directory handles, and call
+// the implementation for the filesystem that the directory is on.
 
-#include <stdbool.h>
-#include <stdint.h>
-#include <sys/dirent.h>
-#include <string.h>
+#include <stddef.h>
 #include <errno.h>
+#include <sys/dirent.h>
 
-#include "ff.h"
 #include "filesystem.h"
-#include "strlcpy.h"
 
-#define MAX_DHND     8
-
-static DIRHND dhnd[MAX_DHND];
+// Filesystem each open directory is on, NULL if the handle is free
+static const FSfunction *dhnd[MAX_DHND];
 
 //--------------------------------------------------
 // Do any required initialization.
 void init_dirs() 
 {
    for(int i = 0; i < MAX_DHND; i++)
-      dhnd[i].open = false;
+      dhnd[i] = NULL;
 }
 
 //-------------------------------------------------
 // Allocate a directory handle and open a dir.
 int SYS_opendir(const char *path)
 {
-   DIRHND *dirp = NULL;
-   int i;
+   Mount *mnt = mount_find(path);
+   if(!mnt) return -ENODEV;
+   if(!mnt->fsfunc->fs_opendir) return -ENOSYS;
 
-   for(i = 0; i < MAX_DHND; i++) {
-      if(dhnd[i].open == false) {
-         dirp = &dhnd[i];
-         break;
+   for(int i = 0; i < MAX_DHND; i++) {
+      if(dhnd[i] == NULL) {
+         int rc = mnt->fsfunc->fs_opendir(mnt, path, i);
+         if(rc < 0) return rc;
+
+         dhnd[i] = mnt->fsfunc;
+         return i;            // directory handle number
       }
    }
 
-   if(!dirp) return -ENFILE;
-
-   FRESULT res = f_opendir(&dirp->dir, path);
-
-   if(res == FR_OK) {
-      dirp->open = true;
-      return i;            // directory handle number
-   }
-
-   return fatfs_to_errno(res);
+   return -ENFILE;
 }
 
 //------------------------------------------------
-// Close dir and deallocate handle
+// Close dir and deallocate handle. As with files, the handle is
+// deallocated even if there's an error, e.g. if the filesystem was unmounted.
 int SYS_closedir(int dh)
 {
-   if(dh > MAX_DHND) return -EMFILE;
-   if(dhnd[dh].open == false) return -EBADF;
+   if(dh < 0 || dh >= MAX_DHND || dhnd[dh] == NULL) return -EBADF;
 
-   FRESULT res = f_closedir(&dhnd[dh].dir);
-   if(res == FR_OK) dhnd[dh].open = false;
-
-   return fatfs_to_errno(res);
+   int rc = dhnd[dh]->fs_closedir(dh);
+   dhnd[dh] = NULL;
+   return rc;
 }
 
-static FILINFO fno;
 //------------------------------------------------
 // Read a dir.
 int SYS_readdir(int dh, struct dirent *d)
 {
-   if(dh > MAX_DHND) return -EMFILE;
-   if(dhnd[dh].open == false) return -EBADF;
+   if(dh < 0 || dh >= MAX_DHND || dhnd[dh] == NULL) return -EBADF;
 
-
-   FRESULT res = f_readdir(&dhnd[dh].dir, &fno);
-   if(res == FR_OK) {
-      strlcpy(d->d_name, fno.fname, sizeof(d->d_name));
-      d->d_isdir = fno.fattrib & AM_DIR;
-      d->d_size = fno.fsize;
-   }
-
-   return fatfs_to_errno(res);
+   return dhnd[dh]->fs_readdir(dh, d);
 }
 

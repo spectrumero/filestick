@@ -211,8 +211,13 @@ mounts a FAT filesystem. src% is the string `sd` or `flash`, and
 fstype% must be `fatfs`. The target, flags and data are ignored (pass
 0): the SD card is always drive 1 and the flash drive 0.
 
-**umount (39)** `r% = ECALL(39, drive%)` where drive% is the string `0`
-(flash) or `1` (SD card).
+**umount (39)** `r% = ECALL(39, drive%)` where drive% is the string `flash`
+or `0:` (flash), or `sd` or `1:` (SD card).
+
+**rename (1034)** `r% = ECALL(1034, old%, new%)` renames a file, replacing
+new% if it exists. Both paths must be on the same drive (-18 if not).
+
+Using a path on a drive that isn't mounted returns -19.
 
 ### Programs
 
